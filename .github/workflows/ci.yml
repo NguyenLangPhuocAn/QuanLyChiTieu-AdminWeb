@@ -27,7 +27,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Lint
-        continue-on-error: true
         run: npm run lint -- --format json --output-file lint-report.json
       - name: Upload lint report
         if: always()
