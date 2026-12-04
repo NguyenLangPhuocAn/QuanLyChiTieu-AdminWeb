@@ -76,7 +76,7 @@ function getTokenSecondsLeft(token: string | null) {
 }
 
 function handleExpiredSession(status: number) {
-  if (status !== 401 && status !== 403) {
+  if (status !== 401) {
     return;
   }
 
@@ -111,8 +111,11 @@ function getFriendlyMessage(
 ) {
   const payloadMessage = getPayloadMessage(data);
 
-  if (authRequired && (status === 401 || status === 403)) {
+  if (authRequired && status === 401) {
     return SESSION_EXPIRED_MESSAGE;
+  }
+  if (status === 403) {
+    return payloadMessage || "Bạn không có quyền thực hiện thao tác này.";
   }
 
   if (status >= 500) {
